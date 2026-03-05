@@ -1,0 +1,16 @@
+[Unit]
+Description=MesRappels - Service de rappels par email
+After=network.target
+
+[Service]
+Type=simple
+User=noel
+WorkingDirectory=/home/noel/MesRappels
+ExecStart=/usr/bin/python3 /home/noel/MesRappels/main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
